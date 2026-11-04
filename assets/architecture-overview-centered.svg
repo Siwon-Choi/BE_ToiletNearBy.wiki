@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440">
+  <style>text{font-family:Arial,'Noto Sans KR',sans-serif;fill:#172033}.t{font-size:20px;font-weight:700}.s{font-size:15px;fill:#42526b}.box{stroke-width:2}.a{fill:#eef6ff;stroke:#3b82f6}.b{fill:#f2fbf6;stroke:#22a06b}.c{fill:#fff8e8;stroke:#e3a008}.d{fill:#f8f0ff;stroke:#8b5cf6}.line{stroke:#6b7280;stroke-width:2;marker-end:url(#arrow)}</style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker></defs>
+  <rect width="1000" height="440" rx="22" fill="#fbfcfe"/>
+  <text x="44" y="52" class="t">ToiletNearby 요청 경계</text>
+  <text x="44" y="80" class="s">HTTP 입력부터 저장소와 외부 API까지의 책임 분리</text>
+  <rect x="52" y="148" width="160" height="96" rx="16" class="box a"/>
+  <g text-anchor="middle" dominant-baseline="central">
+    <text x="132" y="182" class="t">Client</text>
+    <text x="132" y="210" class="s">Web / Mobile</text>
+  </g>
+  <line x1="212" y1="196" x2="290" y2="196" class="line"/>
+  <rect x="292" y="128" width="190" height="136" rx="16" class="box a"/>
+  <g text-anchor="middle" dominant-baseline="central">
+    <text x="387" y="171" class="t">Security + Web</text>
+    <text x="387" y="197" class="s">JWT와 Controller</text>
+    <text x="387" y="221" class="s">DTO 변환</text>
+  </g>
+  <line x1="482" y1="196" x2="560" y2="196" class="line"/>
+  <rect x="562" y="128" width="178" height="136" rx="16" class="box b"/>
+  <g text-anchor="middle" dominant-baseline="central">
+    <text x="651" y="171" class="t">Service</text>
+    <text x="651" y="197" class="s">검색, 후기, 사용자</text>
+    <text x="651" y="221" class="s">업무 흐름</text>
+  </g>
+  <line x1="740" y1="160" x2="816" y2="160" class="line"/>
+  <rect x="818" y="96" width="140" height="96" rx="16" class="box c"/>
+  <rect x="818" y="244" width="140" height="96" rx="16" class="box d"/>
+  <g text-anchor="middle" dominant-baseline="central">
+    <text x="888" y="130" class="t">Caffeine</text>
+    <text x="888" y="158" class="s">후보 목록</text>
+    <text x="888" y="278" class="t">JPA</text>
+    <text x="888" y="306" class="s">PostgreSQL</text>
+  </g>
+  <path d="M740 236 H780 V292 H816" class="line" fill="none"/>
+  <rect x="548" y="330" width="204" height="62" rx="16" class="box c"/>
+  <text x="650" y="361" class="t" text-anchor="middle" dominant-baseline="central">Kakao Local API</text>
+  <line x1="650" y1="264" x2="650" y2="330" class="line"/>
+</svg>

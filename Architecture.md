@@ -12,14 +12,14 @@
 
 ## 01. 요청 경계
 
-![ToiletNearby 구성도](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/architecture-overview-v3.svg)
+![ToiletNearby 구성도](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/architecture-overview-centered.svg)
 
 | 영역 | 담당하는 일 | 경계 밖에 두는 일 |
 | --- | --- | --- |
-| Controller | 경로·입력·응답 DTO | DB 조회와 거리 계산 |
-| Service | 검색·후기·사용자 처리 순서 | HTTP 변환 세부 사항 |
+| Controller | 경로, 입력, 응답 DTO | DB 조회와 거리 계산 |
+| Service | 검색, 후기, 사용자 업무 처리 | HTTP 변환 세부 사항 |
 | Repository | 저장 계약 | 웹 요청 해석 |
-| JPA Adapter | JPQL·엔티티 변환 | 응답 DTO 작성 |
+| JPA Adapter | JPQL과 엔티티 변환 | 응답 DTO 작성 |
 | Place Client | Kakao Local 호출 | 서비스의 업무 판단 |
 
 <br><br>
@@ -30,9 +30,9 @@
 
 ## 02. 인증 경계
 
-JWT는 서버 세션을 만들지 않는 Spring Security Resource Server에서 검증합니다. 회원가입·로그인·공개 조회는 허용하고, 내 후기·비밀번호·내 정보는 Bearer 토큰을 요구합니다. `role` claim은 authority로 변환합니다.
+JWT는 서버 세션을 만들지 않는 Spring Security Resource Server에서 검증합니다. 회원가입, 로그인, 공개 조회는 허용하고, 내 후기, 비밀번호, 내 정보는 Bearer 토큰을 요구합니다. `role` claim은 authority로 변환합니다.
 
-![JWT 요청 흐름](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/jwt-flow.svg)
+![JWT 요청 흐름](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/jwt-flow-centered.svg)
 
 <br><br>
 

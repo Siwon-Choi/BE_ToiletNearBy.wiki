@@ -26,6 +26,8 @@
 
 `ToiletLocationCandidateService`는 요청 좌표와 반경을 위도와 경도 사각형으로 바꾸고, `x_wgs`, `y_wgs`의 `between` 조건으로 후보를 가져옵니다. `ToiletService`는 이 후보에 Haversine 거리와 원래 반경을 다시 적용합니다.
 
+[후보 범위 계산](https://github.com/ToiletNearby/BE_ToiletNearBy/blob/7cf07b8d088aee7762165d518b2bae768be22efe/src/main/java/com/toiletnearby/toilet/service/ToiletLocationCandidateService.java#L25-L34) | [위도와 경도 조건을 적용하는 JPQL](https://github.com/ToiletNearby/BE_ToiletNearBy/blob/7cf07b8d088aee7762165d518b2bae768be22efe/src/main/java/com/toiletnearby/toilet/repository/jpa/ToiletJpaRepository.java#L10-L24)
+
 <br><br>
 
 ---
@@ -50,6 +52,8 @@ Bounding Box로 한 번에 읽는 행을 줄여도, 인접한 두 요청은 후�
 2. **히트와 미스.** 히트 시 저장된 후보 목록을 사용해 후보 조회 SQL을 건너뜁니다. 미스 시 격자 중심과 `요청 반경 + 800m`로 Bounding Box를 만들어 DB에서 후보를 조회하고 목록을 저장합니다.
 3. **요청별 최종 필터.** 두 경로에서 얻은 후보 각각에 대해 실제 요청 좌표에서의 Haversine 거리를 계산합니다. 거리가 원래 반경보다 작은 후보만 거리와 함께 응답하므로, 같은 후보 목록을 공유한 요청끼리도 결과와 거리가 달라질 수 있습니다.
 
+[캐시 키와 확장 범위 조회](https://github.com/ToiletNearby/BE_ToiletNearBy/blob/7cf07b8d088aee7762165d518b2bae768be22efe/src/main/java/com/toiletnearby/toilet/service/ToiletLocationCandidateService.java#L36-L56) | [실제 위치 거리 계산과 반경 필터](https://github.com/ToiletNearby/BE_ToiletNearBy/blob/7cf07b8d088aee7762165d518b2bae768be22efe/src/main/java/com/toiletnearby/toilet/service/ToiletService.java#L94-L108)
+
 ### 왜 800m를 더하나요?
 
 그림의 **주황색 테두리 화장실은 B에서 300m 미만이지만 격자 중심의 300m 후보 사각형 밖에 있습니다.** A가 처음 검색할 때 작은 사각형으로 후보를 저장하면, B는 캐시에서 목록을 가져와 거리를 다시 계산해도 이미 빠진 화장실을 찾을 수 없습니다. 그래서 격자 중심 기준 `1,100m`로 후보 사각형을 넓혀 저장합니다. 최종 응답은 여전히 각자의 위치에서 `300m` 미만으로 제한합니다.
@@ -67,6 +71,8 @@ Caffeine은 애플리케이션 인스턴스별로 후보 목록을 저장하며,
 ## JWT 입력 경계
 
 로그인에서는 BCrypt 검증 뒤 JWT를 발급하고, 이후 요청은 Resource Server가 서명과 만료를 검증합니다. 비밀번호 변경 값은 URL path가 아니라 request body로 받습니다.
+
+[JWT 발급](https://github.com/ToiletNearby/BE_ToiletNearBy/blob/7cf07b8d088aee7762165d518b2bae768be22efe/src/main/java/com/toiletnearby/global/security/jwt/JwtTokenProvider.java#L22-L42) | [공개 경로와 JWT 인증 설정](https://github.com/ToiletNearby/BE_ToiletNearBy/blob/7cf07b8d088aee7762165d518b2bae768be22efe/src/main/java/com/toiletnearby/global/security/SecurityConfig.java)
 
 <br><br>
 
