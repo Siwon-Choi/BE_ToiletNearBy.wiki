@@ -12,7 +12,7 @@
 
 ## 01. 요청 경계
 
-![ToiletNearby 구성도](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/architecture-overview.svg?v=269f6aa)
+![ToiletNearby 구성도](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/architecture-overview-v2.svg)
 
 | 영역 | 담당하는 일 | 경계 밖에 두는 일 |
 | --- | --- | --- |
