@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="222" height="72" viewBox="0 0 222 72">
+  <rect x="0.5" y="0.5" width="221" height="71" rx="11" fill="#f6f8fa" stroke="#d0d7de"/>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, Arial, sans-serif">
+    <text x="16" y="29" font-size="14" font-weight="700" fill="#24292f">Bounding Box</text>
+    <text x="16" y="49" font-size="11" fill="#57606a">DB 후보군을 먼저 축소</text>
+    <text x="194" y="41" font-size="15" fill="#0969da">↓</text>
+  </g>
+</svg>

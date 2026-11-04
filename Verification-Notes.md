@@ -1,6 +1,16 @@
 # 검증 노트
 
-[홈](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Home) · [API](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/API) · [아키텍처](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Architecture) · [핵심 구현](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Core-Implementation) · **검증 노트** · [로컬 실행](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Local-Setup)
+[![문서 홈](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/home.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Home) [![API 명세](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/api.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/API) [![아키텍처](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/architecture.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Architecture) [![핵심 구현](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/core.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Core-Implementation) [![로컬 실행](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/local.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Local-Setup)
+
+<br>
+
+별도 성능 시험의 **조건·결과·한계를 구현 설명과 분리해 기록**합니다. 제품 API의 운영 성능을 보장하는 수치가 아닙니다.
+
+<br><br>
+
+---
+
+<br>
 
 ## 적용 구현
 
@@ -25,8 +35,20 @@
 >
 > 좌표 정규화 대조를 위해 수행한 후속 100RPS 반복 중 일부는 cache counter와 완료 요청 수가 맞지 않았고, 이후 Docker 10RPS 파일럿도 목표 부하를 수용하지 못했습니다. 이 위키의 성능 수치와 결론에는 사용하지 않습니다. 정정 기록은 `tools/grid-experiment/normalization-cache-20261101-report.md`에 보존합니다.
 
+<br><br>
+
+---
+
+<br>
+
 ## 해석 범위
 
 - 후보 캐시의 정확성은 대표 좌표·반경 조합에서 대조했습니다. 모든 위도·반경을 수학적으로 보장한 것은 아닙니다.
 - `800m` 후보 확장은 현재 격자 중심과 실제 좌표의 차이를 보완하기 위한 값입니다.
 - 캐시는 프로세스 로컬입니다. 다중 인스턴스·운영 네트워크·실제 데이터 분포는 이 시험 범위 밖입니다.
+
+<br><br>
+
+---
+
+[![프로젝트 README](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/back.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy)

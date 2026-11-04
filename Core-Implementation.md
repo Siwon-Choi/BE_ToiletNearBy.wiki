@@ -6,6 +6,10 @@
 
 위치 검색과 인증에 적용한 세 가지 사례입니다. **문제와 처리 흐름을 먼저 보고, 구현 코드와 선택 근거를 이어서 읽을 수 있습니다.** 별도 시험의 범위와 한계는 [검증 노트](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Verification-Notes)에서 분리합니다.
 
+**구현 사례 바로가기**
+
+[![Bounding Box](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/case-aligned-1.svg)](#bounding-box-후보-조회) [![격자 후보 캐시](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/case-aligned-2.svg)](#격자-후보-캐시) [![JWT 입력 경계](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/case-aligned-3.svg)](#jwt-입력-경계)
+
 <br><br>
 
 ## Bounding Box 후보 조회
