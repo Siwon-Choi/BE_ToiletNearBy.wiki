@@ -38,7 +38,7 @@
 
 Bounding Box로 한 번의 조회에서 읽는 행은 줄였지만, 위치가 조금씩 다른 요청은 후보 영역이 겹쳐도 매번 DB에서 목록을 가져왔습니다. 원본 좌표를 캐시 키로 사용하면 같은 장소에서도 GPS 좌표가 조금만 달라져 별도 키가 됩니다.
 
-![격자 중심과 반경으로 캐시 조회. 히트는 후보 재사용, 미스는 확장 Bounding Box 조회 후 저장. 두 경우 모두 실제 좌표로 거리와 포함 여부 계산](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/grid-cache-flow-v2.svg)
+![격자 중심과 반경으로 캐시 조회. 히트는 후보 재사용, 미스는 확장 Bounding Box 조회 후 저장. 두 경우 모두 실제 좌표로 거리와 포함 여부 계산](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/grid-cache-flow-v3.svg)
 
 <br>
 
