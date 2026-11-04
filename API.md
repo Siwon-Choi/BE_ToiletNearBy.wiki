@@ -1,8 +1,8 @@
-[![프로젝트 README](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/back.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy)
+[![프로젝트 README](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/back.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy)
 
 # API 명세
 
-[![문서 홈](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/home.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Home) ![API 명세](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/api-selected.svg) [![아키텍처](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/architecture.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Architecture) [![핵심 구현](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/core.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Core-Implementation) [![로컬 실행](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/local.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Local-Setup)
+[![문서 홈](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/home.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy/wiki/Home) ![API 명세](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/api-selected.svg) [![아키텍처](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/architecture.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy/wiki/Architecture) [![핵심 구현](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/core.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy/wiki/Core-Implementation) [![로컬 실행](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/local.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy/wiki/Local-Setup)
 
 <br>
 
@@ -40,10 +40,10 @@
 
 ## Swagger
 
-[정적 Swagger UI](https://siwon-choi.github.io/BE_ToiletNearBy/) · 로컬 실행 뒤 `http://localhost:8080/swagger-ui/index.html`
+[정적 Swagger UI](https://toiletnearby.github.io/BE_ToiletNearBy/) · 로컬 실행 뒤 `http://localhost:8080/swagger-ui/index.html`
 
 <br><br>
 
 ---
 
-[![프로젝트 README](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/back.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy)
+[![프로젝트 README](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/back.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy)

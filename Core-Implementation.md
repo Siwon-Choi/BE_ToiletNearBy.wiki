@@ -1,14 +1,14 @@
-[![프로젝트 README](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/back.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy)
+[![프로젝트 README](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/back.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy)
 
 # 핵심 구현
 
-[![문서 홈](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/home.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Home) [![API 명세](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/api.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/API) [![아키텍처](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/architecture.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Architecture) ![핵심 구현](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/core-selected.svg) [![로컬 실행](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/local.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Local-Setup)
+[![문서 홈](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/home.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy/wiki/Home) [![API 명세](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/api.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy/wiki/API) [![아키텍처](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/architecture.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy/wiki/Architecture) ![핵심 구현](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/core-selected.svg) [![로컬 실행](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/local.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy/wiki/Local-Setup)
 
-위치 검색과 인증에 적용한 세 가지 사례입니다. **문제와 처리 흐름을 먼저 보고, 구현 코드와 선택 근거를 이어서 읽을 수 있습니다.** 별도 시험의 범위와 한계는 [검증 노트](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Verification-Notes)에서 분리합니다.
+위치 검색과 인증에 적용한 세 가지 사례입니다. **문제와 처리 흐름을 먼저 보고, 구현 코드와 선택 근거를 이어서 읽을 수 있습니다.** 별도 시험의 범위와 한계는 [검증 노트](https://github.com/ToiletNearby/BE_ToiletNearBy/wiki/Verification-Notes)에서 분리합니다.
 
 **구현 사례 바로가기**
 
-[![Bounding Box](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/case-aligned-1.svg)](#bounding-box-후보-조회) [![격자 후보 캐시](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/case-aligned-2.svg)](#격자-후보-캐시) [![JWT 입력 경계](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/case-aligned-3.svg)](#jwt-입력-경계)
+[![Bounding Box](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/case-aligned-1.svg)](#bounding-box-후보-조회) [![격자 후보 캐시](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/case-aligned-2.svg)](#격자-후보-캐시) [![JWT 입력 경계](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/case-aligned-3.svg)](#jwt-입력-경계)
 
 <br><br>
 
@@ -18,7 +18,7 @@
 
 전체 화장실을 애플리케이션으로 가져온 뒤 거리 계산을 수행하면, 검색 반경과 관계없는 행까지 읽습니다. 후보 조회를 DB로 옮기고 실제 거리 필터는 남겼습니다.
 
-![전체 탐색과 Bounding Box 후보 조회 비교](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/bounding-box-comparison.svg)
+![전체 탐색과 Bounding Box 후보 조회 비교](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/bounding-box-comparison.svg)
 
 <br>
 
@@ -38,7 +38,7 @@
 
 같은 장소에서도 GPS 좌표가 흔들립니다. 정확한 좌표를 키로 쓰면 인접한 요청이 후보 목록을 재사용하지 못합니다.
 
-![격자 키와 실제 좌표 재계산](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/grid-cache-flow.svg)
+![격자 키와 실제 좌표 재계산](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/grid-cache-flow.svg)
 
 <br>
 
@@ -60,4 +60,4 @@
 
 ---
 
-[![프로젝트 README](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/back.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy)
+[![프로젝트 README](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/back.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy)

@@ -1,8 +1,8 @@
-[![프로젝트 README](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/back.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy)
+[![프로젝트 README](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/back.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy)
 
 # 아키텍처
 
-[![문서 홈](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/home.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Home) [![API 명세](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/api.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/API) ![아키텍처](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/architecture-selected.svg) [![핵심 구현](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/core.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Core-Implementation) [![로컬 실행](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/local.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy/wiki/Local-Setup)
+[![문서 홈](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/home.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy/wiki/Home) [![API 명세](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/api.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy/wiki/API) ![아키텍처](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/architecture-selected.svg) [![핵심 구현](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/core.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy/wiki/Core-Implementation) [![로컬 실행](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/local.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy/wiki/Local-Setup)
 
 <br>
 
@@ -12,7 +12,7 @@
 
 ## 01. 요청 경계
 
-![ToiletNearby 구성도](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/architecture-overview-v2.svg)
+![ToiletNearby 구성도](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/architecture-overview-v2.svg)
 
 | 영역 | 담당하는 일 | 경계 밖에 두는 일 |
 | --- | --- | --- |
@@ -32,10 +32,10 @@
 
 JWT는 서버 세션을 만들지 않는 Spring Security Resource Server에서 검증합니다. 회원가입·로그인·공개 조회는 허용하고, 내 후기·비밀번호·내 정보는 Bearer 토큰을 요구합니다. `role` claim은 authority로 변환합니다.
 
-![JWT 요청 흐름](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/jwt-flow.svg)
+![JWT 요청 흐름](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/jwt-flow.svg)
 
 <br><br>
 
 ---
 
-[![프로젝트 README](https://raw.githubusercontent.com/wiki/Siwon-Choi/BE_ToiletNearBy/assets/back.svg)](https://github.com/Siwon-Choi/BE_ToiletNearBy)
+[![프로젝트 README](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/back.svg)](https://github.com/ToiletNearby/BE_ToiletNearBy)
