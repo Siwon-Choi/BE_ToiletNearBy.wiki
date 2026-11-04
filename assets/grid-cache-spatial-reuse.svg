@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="425" viewBox="0 0 1000 425" role="img" aria-labelledby="title description">
-  <title id="title">같은 후보를 공유하는 두 위치 요청</title>
-  <desc id="description">A와 B는 같은 0.005도 격자에서 같은 반경을 요청한다. 격자 중심으로 만든 확장 사각형에서 공통 후보를 가져온다. 각자의 실제 위치를 중심으로 그린 원에는 서로 다른 화장실이 포함된다.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="550" viewBox="0 0 1000 550" role="img" aria-labelledby="title description">
+  <title id="title">후보 조회는 공유하고 검색 결과는 요청별로 계산</title>
+  <desc id="description">같은 격자와 반경에서 A와 B가 차례로 검색한다. Bounding Box만 쓰면 각 요청이 DB를 조회한다. 격자 캐시에서는 A가 후보를 저장하고 B는 이를 재사용한다. 결과는 각자의 실제 위치를 기준으로 계산한다.</desc>
   <style>
     text { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', Arial, sans-serif; fill: #172033; }
     .title { font-size: 22px; font-weight: 700; }
@@ -30,9 +30,19 @@
     </g>
   </defs>
 
-  <rect width="1000" height="425" rx="22" fill="#fbfcfe"/>
-  <text x="45" y="45" class="title">같은 후보를 공유하는 두 위치 요청</text>
+  <rect width="1000" height="550" rx="22" fill="#fbfcfe"/>
+  <text x="45" y="45" class="title">후보 조회는 공유하고 검색 결과는 요청별로 계산</text>
+  <text x="45" y="76" class="legend">예시: 빈 캐시에서 A가 먼저 검색하고, B가 같은 격자와 반경으로 이어서 검색</text>
 
+  <rect x="45" y="93" width="420" height="76" rx="12" fill="#fff2f2" stroke="#ef4444" class="panel"/>
+  <text x="255" y="121" class="heading">Bounding Box만 사용</text>
+  <text x="255" y="149" class="caption">A와 B가 각각 후보 조회 → DB 2회</text>
+  <line x1="479" y1="131" x2="520" y2="131" class="arrow"/>
+  <rect x="535" y="93" width="420" height="76" rx="12" fill="#f2fbf6" stroke="#22a06b" class="panel"/>
+  <text x="745" y="121" class="heading">격자 후보 캐시 적용</text>
+  <text x="745" y="149" class="caption">A가 조회하고 B가 재사용 → DB 1회</text>
+
+  <g transform="translate(0 125)">
   <g transform="translate(45 104)">
     <text x="125" y="-16" class="heading">1. 같은 격자</text>
     <rect width="250" height="210" rx="14" class="panel" fill="#f4f0ff" stroke="#8b5cf6"/>
@@ -53,7 +63,7 @@
     <path d="M120 104 L126 110 L120 116 L114 110 Z" fill="#172033"/>
     <use href="#points" fill="#3b82f6"/>
     <text x="125" y="239" class="caption">격자 중심과 반경 + 800m</text>
-    <text x="125" y="264" class="caption">사각형 안의 화장실을 캐시</text>
+    <text x="125" y="264" class="caption">격자 가장자리까지 후보 확보</text>
   </g>
 
   <line x1="637" y1="209" x2="692" y2="209" class="arrow"/>
@@ -82,4 +92,5 @@
   <circle cx="412" cy="397" r="7" fill="#c2ccdc"/>
   <text x="427" y="402" class="legend">제외</text>
   <text x="955" y="402" class="legend" text-anchor="end">개념도</text>
+  </g>
 </svg>
