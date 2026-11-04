@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="635" viewBox="0 0 1000 635" role="img" aria-labelledby="title description">
   <title id="title">후보 조회는 공유하고 검색 결과는 요청별로 계산</title>
-  <desc id="description">A와 B는 후보 목록을 공유한다. 주황색 테두리로 표시한 화장실은 B의 검색 원 안에 있지만 격자 중심의 기본 후보 사각형 밖에 있다. 800m를 더한 사각형이 이 화장실을 후보에 포함한다.</desc>
+  <desc id="description">같은 격자의 A와 B가 각자의 위치에서 반경 300m로 차례로 검색한다. 주황색 화장실은 B의 검색 원 안에 있지만 격자 중심의 기본 후보 사각형 밖에 있다. 800m를 더한 사각형이 이 화장실을 후보에 포함한다.</desc>
   <style>
     text { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', Arial, sans-serif; fill: #172033; }
     .title { font-size: 22px; font-weight: 700; }
@@ -30,9 +30,9 @@
     </g>
   </defs>
 
-  <rect width="1000" height="580" rx="22" fill="#fbfcfe"/>
+  <rect width="1000" height="635" rx="22" fill="#fbfcfe"/>
   <text x="45" y="45" class="title">후보 조회는 공유하고 검색 결과는 요청별로 계산</text>
-  <text x="45" y="76" class="legend">예시: 빈 캐시에서 A가 먼저 검색하고, B가 같은 격자와 반경으로 이어서 검색</text>
+  <text x="45" y="76" class="legend">같은 격자의 A와 B가 각자의 위치에서 <tspan font-weight="700" fill="#172033">반경 300m</tspan>로 차례로 검색합니다.</text>
 
   <rect x="45" y="93" width="420" height="76" rx="12" fill="#fff2f2" stroke="#ef4444" class="panel"/>
   <text x="255" y="121" class="heading">Bounding Box만 사용</text>
@@ -40,9 +40,11 @@
   <line x1="479" y1="131" x2="520" y2="131" class="arrow"/>
   <rect x="535" y="93" width="420" height="76" rx="12" fill="#f2fbf6" stroke="#22a06b" class="panel"/>
   <text x="745" y="121" class="heading">격자 후보 캐시 적용</text>
-  <text x="745" y="149" class="caption">A가 조회하고 B가 재사용 → DB 1회</text>
+  <text x="745" y="149" class="caption">빈 캐시에서 A가 조회하고 B가 재사용 → DB 1회</text>
 
-  <g transform="translate(0 125)">
+  <line x1="45" y1="211" x2="955" y2="211" stroke="#d0d7de"/>
+
+  <g transform="translate(0 180)">
   <g transform="translate(45 104)">
     <text x="125" y="-16" class="heading">1. 같은 격자</text>
     <rect width="250" height="210" rx="14" class="panel" fill="#f4f0ff" stroke="#8b5cf6"/>

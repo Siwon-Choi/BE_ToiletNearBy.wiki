@@ -40,7 +40,7 @@ Bounding Box로 한 번에 읽는 행을 줄여도, 인접한 두 요청은 후�
 
 **겹치는 후보 조회는 한 번으로 줄이고, 최종 응답은 요청마다 계산합니다.** 같은 격자와 반경의 요청이 후보 목록을 공유하면 반복 DB 조회를 건너뛸 수 있습니다. 최종 결과까지 공유하면 위치가 다른 두 요청의 포함 여부와 거리가 달라지는 점을 반영할 수 없습니다.
 
-![A와 B가 후보를 공유한다. 주황색으로 표시한 화장실은 B의 300m 검색 범위 안에 있지만 격자 중심의 300m 후보 사각형 밖에 있다. 800m를 더한 사각형에서는 이 화장실이 후보에 포함된다.](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/grid-cache-spatial-margin.svg)
+![같은 격자의 A와 B가 각자 위치에서 반경 300m로 검색한다. 주황색 화장실은 B의 검색 원 안에 있지만 격자 중심의 300m 후보 사각형 밖에 있다. 800m를 더한 사각형은 이 화장실을 후보에 포함한다.](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/grid-cache-300m-example.svg)
 
 <br>
 
