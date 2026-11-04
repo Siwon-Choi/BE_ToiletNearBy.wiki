@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="352" viewBox="0 0 880 352" role="img">
+  <title>기능별 API 사용 흐름</title>
+  <rect width="880" height="352" rx="16" fill="#f6f8fc"/>
+  <style>
+    text { font-family: Arial, 'Malgun Gothic', sans-serif; fill: #19324d; }
+    .title { font-size: 23px; font-weight: 700; }
+    .small { font-size: 14px; fill: #586b80; }
+    .label { font-size: 16px; font-weight: 700; }
+  </style>
+  <text x="32" y="42" class="title">기능별 API 사용 흐름</text>
+  <text x="32" y="70" class="small">계정 인증과 주변 화장실 검색의 대표 흐름입니다.</text>
+
+  <text x="32" y="131" class="label">인증</text>
+  <rect x="170" y="106" width="204" height="76" rx="10" fill="#ffffff" stroke="#cbd8e7"/>
+  <text x="186" y="135" class="label">회원가입</text>
+  <text x="186" y="160" class="small">POST /api/users/register</text>
+  <path d="M378 144h15m-5 -5 5 5 -5 5" fill="none" stroke="#7691b1" stroke-width="2"/>
+  <rect x="398" y="106" width="204" height="76" rx="10" fill="#eaf2ff" stroke="#cbd8e7"/>
+  <text x="414" y="135" class="label">로그인과 JWT 발급</text>
+  <text x="414" y="160" class="small">POST /api/users/login</text>
+  <path d="M606 144h15m-5 -5 5 5 -5 5" fill="none" stroke="#7691b1" stroke-width="2"/>
+  <rect x="626" y="106" width="204" height="76" rx="10" fill="#eaf7f2" stroke="#cbd8e7"/>
+  <text x="642" y="135" class="label">내 계정 확인</text>
+  <text x="642" y="160" class="small">GET /api/users/me</text>
+
+  <text x="32" y="247" class="label">화장실 조회</text>
+  <rect x="170" y="222" width="204" height="76" rx="10" fill="#ffffff" stroke="#cbd8e7"/>
+  <text x="186" y="251" class="label">주변 화장실 검색</text>
+  <text x="186" y="276" class="small">현재 좌표와 반경으로 검색</text>
+  <path d="M378 260h15m-5 -5 5 5 -5 5" fill="none" stroke="#7691b1" stroke-width="2"/>
+  <rect x="398" y="222" width="204" height="76" rx="10" fill="#eaf2ff" stroke="#cbd8e7"/>
+  <text x="414" y="251" class="label">화장실 상세</text>
+  <text x="414" y="276" class="small">선택한 화장실의 정보 확인</text>
+  <path d="M606 260h15m-5 -5 5 5 -5 5" fill="none" stroke="#7691b1" stroke-width="2"/>
+  <rect x="626" y="222" width="204" height="76" rx="10" fill="#eaf7f2" stroke="#cbd8e7"/>
+  <text x="642" y="251" class="label">후기 목록</text>
+  <text x="642" y="276" class="small">화장실에 달린 후기 확인</text>
+</svg>
