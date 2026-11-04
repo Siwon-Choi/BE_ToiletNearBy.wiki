@@ -9,11 +9,10 @@
   <rect x="292" y="128" width="190" height="136" rx="16" class="box a"/><text x="328" y="170" class="t">Security + Web</text><text x="320" y="198" class="s">JWT · Controller</text><text x="317" y="222" class="s">DTO 변환</text>
   <line x1="482" y1="196" x2="560" y2="196" class="line"/>
   <rect x="562" y="128" width="178" height="136" rx="16" class="box b"/><text x="604" y="170" class="t">Service</text><text x="594" y="198" class="s">검색 · 후기 · 사용자</text><text x="603" y="222" class="s">업무 흐름</text>
-  <line x1="740" y1="196" x2="816" y2="196" class="line"/>
+  <line x1="740" y1="160" x2="816" y2="160" class="line"/>
   <rect x="818" y="96" width="140" height="96" rx="16" class="box c"/><text x="849" y="136" class="t">Caffeine</text><text x="843" y="164" class="s">후보 목록</text>
   <rect x="818" y="244" width="140" height="96" rx="16" class="box d"/><text x="856" y="284" class="t">JPA</text><text x="841" y="312" class="s">PostgreSQL</text>
-  <line x1="650" y1="264" x2="850" y2="264" class="line"/>
-  <line x1="650" y1="128" x2="850" y2="160" class="line"/>
+  <path d="M740 236 H780 V292 H816" class="line" fill="none"/>
   <rect x="562" y="330" width="178" height="62" rx="16" class="box c"/><text x="590" y="368" class="t">Kakao Local API</text>
   <line x1="650" y1="264" x2="650" y2="330" class="line"/>
 </svg>
