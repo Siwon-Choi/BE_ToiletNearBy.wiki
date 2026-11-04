@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="425" viewBox="0 0 1000 425" role="img" aria-labelledby="title description">
+  <title id="title">같은 후보를 공유하는 두 위치 요청</title>
+  <desc id="description">A와 B는 같은 0.005도 격자에서 같은 반경을 요청한다. 격자 중심으로 만든 확장 사각형에서 공통 후보를 가져온다. 각자의 실제 위치를 중심으로 그린 원에는 서로 다른 화장실이 포함된다.</desc>
+  <style>
+    text { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', Arial, sans-serif; fill: #172033; }
+    .title { font-size: 22px; font-weight: 700; }
+    .heading { font-size: 21px; font-weight: 700; text-anchor: middle; }
+    .caption { font-size: 16px; fill: #42526b; text-anchor: middle; }
+    .legend { font-size: 16px; fill: #42526b; }
+    .pin { font-size: 16px; font-weight: 700; text-anchor: middle; }
+    .panel { stroke-width: 2; }
+    .arrow { stroke: #64748b; stroke-width: 2; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <g id="requests">
+      <circle cx="83" cy="105" r="4.5" fill="#2563eb"/>
+      <text x="83" y="94" class="pin">A</text>
+      <circle cx="157" cy="115" r="4.5" fill="#7c3aed"/>
+      <text x="157" y="104" class="pin">B</text>
+    </g>
+    <g id="points">
+      <circle cx="52" cy="81" r="7"/>
+      <circle cx="120" cy="137" r="7"/>
+      <circle cx="194" cy="139" r="7"/>
+      <circle cx="198" cy="56" r="7"/>
+      <circle cx="226" cy="182" r="7" fill="#c2ccdc"/>
+    </g>
+  </defs>
+
+  <rect width="1000" height="425" rx="22" fill="#fbfcfe"/>
+  <text x="45" y="45" class="title">같은 후보를 공유하는 두 위치 요청</text>
+
+  <g transform="translate(45 104)">
+    <text x="125" y="-16" class="heading">1. 같은 격자</text>
+    <rect width="250" height="210" rx="14" class="panel" fill="#f4f0ff" stroke="#8b5cf6"/>
+    <path d="M60 1 V209 M180 1 V209 M1 50 H249 M1 170 H249" stroke="#d8c9fa" stroke-width="1.5" fill="none"/>
+    <rect x="60" y="50" width="120" height="120" fill="#e9deff" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="7 5"/>
+    <use href="#requests"/>
+    <path d="M120 104 L126 110 L120 116 L114 110 Z" fill="#172033"/>
+    <text x="125" y="239" class="caption">A와 B가 같은 격자에 속함</text>
+    <text x="125" y="264" class="caption">반경도 같으면 캐시 키 공유</text>
+  </g>
+
+  <line x1="307" y1="209" x2="362" y2="209" class="arrow"/>
+
+  <g transform="translate(375 104)">
+    <text x="125" y="-16" class="heading">2. 공통 후보</text>
+    <rect width="250" height="210" rx="14" class="panel" fill="#eef6ff" stroke="#3b82f6"/>
+    <rect x="22" y="24" width="196" height="172" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <path d="M120 104 L126 110 L120 116 L114 110 Z" fill="#172033"/>
+    <use href="#points" fill="#3b82f6"/>
+    <text x="125" y="239" class="caption">격자 중심과 반경 + 800m</text>
+    <text x="125" y="264" class="caption">사각형 안의 화장실을 캐시</text>
+  </g>
+
+  <line x1="637" y1="209" x2="692" y2="209" class="arrow"/>
+
+  <g transform="translate(705 104)">
+    <text x="125" y="-16" class="heading">3. 요청별 실제 거리</text>
+    <rect width="250" height="210" rx="14" class="panel" fill="#f2fbf6" stroke="#22a06b"/>
+    <circle cx="83" cy="105" r="53" fill="#dbeafe" fill-opacity=".55" stroke="#2563eb" stroke-width="2.5"/>
+    <circle cx="157" cy="115" r="53" fill="#ede9fe" fill-opacity=".55" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="7 4"/>
+    <use href="#requests"/>
+    <circle cx="52" cy="81" r="7" fill="#22a06b"/>
+    <circle cx="120" cy="137" r="7" fill="#22a06b"/>
+    <circle cx="194" cy="139" r="7" fill="#22a06b"/>
+    <circle cx="198" cy="56" r="7" fill="#c2ccdc"/>
+    <circle cx="226" cy="182" r="7" fill="#c2ccdc"/>
+    <text x="125" y="239" class="caption">각 요청 위치에서 거리 계산</text>
+    <text x="125" y="264" class="caption">원 안의 화장실만 각각 반환</text>
+  </g>
+
+  <path d="M45 391 L51 397 L45 403 L39 397 Z" fill="#172033"/>
+  <text x="61" y="402" class="legend">격자 중심</text>
+  <circle cx="168" cy="397" r="7" fill="#3b82f6"/>
+  <text x="183" y="402" class="legend">캐시 후보</text>
+  <circle cx="290" cy="397" r="7" fill="#22a06b"/>
+  <text x="305" y="402" class="legend">최종 포함</text>
+  <circle cx="412" cy="397" r="7" fill="#c2ccdc"/>
+  <text x="427" y="402" class="legend">제외</text>
+  <text x="955" y="402" class="legend" text-anchor="end">개념도</text>
+</svg>

@@ -24,7 +24,7 @@
 
 ### 구현
 
-`ToiletLocationCandidateService`는 요청 좌표·반경을 위도와 경도 사각형으로 바꾸고, `x_wgs`, `y_wgs`의 `between` 조건으로 후보를 가져옵니다. `ToiletService`는 이 후보에 Haversine 거리와 원래 반경을 다시 적용합니다.
+`ToiletLocationCandidateService`는 요청 좌표와 반경을 위도와 경도 사각형으로 바꾸고, `x_wgs`, `y_wgs`의 `between` 조건으로 후보를 가져옵니다. `ToiletService`는 이 후보에 Haversine 거리와 원래 반경을 다시 적용합니다.
 
 <br><br>
 
@@ -38,7 +38,7 @@
 
 Bounding Box로 한 번의 조회에서 읽는 행은 줄였지만, 위치가 조금씩 다른 요청은 후보 영역이 겹쳐도 매번 DB에서 목록을 가져왔습니다. 원본 좌표를 캐시 키로 사용하면 같은 장소에서도 GPS 좌표가 조금만 달라져 별도 키가 됩니다.
 
-![격자 중심과 반경으로 캐시 조회. 히트는 후보 재사용, 미스는 확장 Bounding Box 조회 후 저장. 두 경우 모두 실제 좌표로 거리와 포함 여부 계산](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/grid-cache-flow-v3.svg)
+![같은 격자의 요청 A와 B가 확장 사각형의 후보를 공유하고, 실제 위치에서 검색 반경을 적용해 각각 다른 결과를 받는 그림](https://raw.githubusercontent.com/wiki/ToiletNearby/BE_ToiletNearBy/assets/grid-cache-spatial.svg)
 
 <br>
 
@@ -48,7 +48,7 @@ Bounding Box로 한 번의 조회에서 읽는 행은 줄였지만, 위치가 �
 2. **히트와 미스.** 히트 시 저장된 후보 목록을 사용해 후보 조회 SQL을 건너뜁니다. 미스 시 격자 중심과 `요청 반경 + 800m`로 Bounding Box를 만들어 DB에서 후보를 조회하고 목록을 저장합니다. 격자 중심과 실제 위치가 어긋나므로 요청 반경만 써서 후보를 좁히면 격자 가장자리의 사용자가 찾을 수 있는 화장실이 빠질 수 있습니다. `800m`는 이 차이를 보완하는 현재 구현의 여유값입니다.
 3. **요청별 최종 필터.** 두 경로에서 얻은 후보 각각에 대해 실제 요청 좌표에서의 Haversine 거리를 계산합니다. 거리가 원래 반경보다 작은 후보만 거리와 함께 응답하므로, 같은 후보 목록을 공유한 요청끼리도 결과와 거리가 달라질 수 있습니다.
 
-예를 들어 같은 격자의 두 사용자가 각각 `300m` 검색을 하면, 미스 경로에서는 격자 중심 기준 `1,100m`로 Bounding Box를 계산합니다. 이후 각 사용자는 자신의 실제 위치에서 `300m` 미만인 화장실만 받습니다.
+그림에서 A와 B가 각각 `300m`로 검색하면 같은 키를 사용합니다. 캐시가 비어 있으면 격자 중심 기준 `1,100m`로 Bounding Box를 계산해 후보를 저장합니다. 후보를 가져온 뒤에는 A와 B가 각자의 위치에서 `300m` 미만인 화장실만 받습니다. 겹치는 원 안의 화장실은 두 응답에 모두 포함되고, 한쪽 원에만 들어가는 화장실은 그 요청의 응답에만 포함됩니다.
 
 Caffeine은 애플리케이션 인스턴스별로 후보 목록을 저장하며, 최대 5,000개 키를 유지하고 기록 후 5분에 만료합니다. 측정 조건과 결과 대조 범위는 [검증 노트](https://github.com/ToiletNearby/BE_ToiletNearBy/wiki/Verification-Notes)에 정리했습니다.
 
